@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const app = require("./app");
@@ -9,7 +10,7 @@ const startServer = async () => {
   await connectDB();
 
   app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`Server running at http://localhost:${PORT}`);
   });
 };
 

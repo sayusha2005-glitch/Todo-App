@@ -11,30 +11,23 @@ const {
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// Home route
+// Display message when opening the HTTP URL
 app.get("/", (req, res) => {
-  res.status(200).json({
-    message: "Collaborative To-Do List REST API is running"
-  });
+  res.status(200).send("API is running");
 });
 
-// Temporary route to test 500 Internal Server Error
+// Temporary error testing route
 app.get("/api/test-error", (req, res, next) => {
   const error = new Error("Test internal server error");
   next(error);
 });
 
-// Task API routes
 app.use("/api/tasks", taskRoutes);
 
-// Handle undefined routes
 app.use(notFound);
-
-// Centralized error handling
 app.use(errorHandler);
 
 module.exports = app;
